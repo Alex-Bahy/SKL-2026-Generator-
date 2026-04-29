@@ -37,57 +37,222 @@
     .login-wrap {
       position: fixed; inset: 0; z-index: 9999;
       display: flex; align-items: center; justify-content: center;
-      background: var(--ink);
+      background: #0a0e1a;
       transition: opacity .5s, visibility .5s;
     }
     .login-wrap.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* ── Animated gradient background ── */
     .login-bg {
       position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 70% 50% at 15% 20%, rgba(6,182,212,.08), transparent),
-        radial-gradient(ellipse 50% 60% at 85% 80%, rgba(180,83,9,.06), transparent);
+        radial-gradient(ellipse 80% 60% at 10% 15%, rgba(6,182,212,.12), transparent),
+        radial-gradient(ellipse 60% 70% at 90% 85%, rgba(180,83,9,.09), transparent),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(124,58,237,.06), transparent);
+      animation: bgPulse 8s ease-in-out infinite alternate;
     }
+    @keyframes bgPulse {
+      0%   { opacity:.7; filter:hue-rotate(0deg); }
+      100% { opacity:1;  filter:hue-rotate(15deg); }
+    }
+
+    /* Floating particles */
+    .login-bg::before,
+    .login-bg::after {
+      content:'';
+      position:absolute;
+      border-radius:50%;
+      filter:blur(60px);
+      animation: float 12s ease-in-out infinite;
+    }
+    .login-bg::before {
+      width:300px; height:300px;
+      background:rgba(6,182,212,.1);
+      top:-50px; left:-50px;
+    }
+    .login-bg::after {
+      width:250px; height:250px;
+      background:rgba(180,83,9,.08);
+      bottom:-30px; right:-30px;
+      animation-delay: -4s;
+      animation-direction: reverse;
+    }
+    @keyframes float {
+      0%,100% { transform:translate(0,0) scale(1); }
+      33%     { transform:translate(40px,30px) scale(1.1); }
+      66%     { transform:translate(-20px,50px) scale(.95); }
+    }
+
     .login-card {
       position: relative;
       background: rgba(255,255,255,.04);
-      backdrop-filter: blur(24px);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
       border: 1px solid rgba(255,255,255,.1);
       border-radius: var(--rx);
-      padding: 3rem 2.5rem;
-      width: 90%; max-width: 400px;
+      padding: 2.5rem 2rem;
+      width: 92%; max-width: 420px;
       text-align: center;
       animation: rise .7s cubic-bezier(.16,1,.3,1);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.05),
+        0 20px 60px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.08);
     }
     @keyframes rise { from{opacity:0;transform:translateY(30px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
-    .login-logo { width:88px; height:88px; object-fit:contain; margin-bottom:1.5rem; filter:drop-shadow(0 0 16px rgba(6,182,212,.3)); }
-    .login-title { font-family:'Crimson Pro',serif; font-size:1.5rem; font-weight:700; color:#fff; margin-bottom:.25rem; }
-    .login-sub { color:rgba(255,255,255,.45); font-size:.85rem; margin-bottom:2rem; }
+
+    .login-logo {
+      width: 80px; height: 80px;
+      object-fit: contain;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 0 20px rgba(6,182,212,.35));
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%,100% { filter: drop-shadow(0 0 16px rgba(6,182,212,.25)); }
+      50%     { filter: drop-shadow(0 0 28px rgba(6,182,212,.45)); }
+    }
+
+    .login-title {
+      font-family:'Crimson Pro',serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .25rem;
+      background: linear-gradient(135deg, #fff 40%, var(--tealL));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .login-sub {
+      color: rgba(255,255,255,.4);
+      font-size: .82rem;
+      margin-bottom: 1.8rem;
+      letter-spacing: .3px;
+    }
     .login-field { position:relative; margin-bottom:1.2rem; }
-    .login-ico { position:absolute; left:.9rem; top:50%; transform:translateY(-50%); font-size:1rem; color:var(--tealL); }
-    .login-inp { width:100%; padding:.85rem .9rem .85rem 2.6rem; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.12); border-radius:var(--rm); color:#fff; font-family:inherit; font-size:.95rem; outline:none; transition:all .25s; }
+    .login-ico {
+      position:absolute; left:.9rem; top:50%; transform:translateY(-50%);
+      font-size:1rem; color:var(--tealL);
+    }
+    .login-inp {
+      width:100%; padding:.85rem .9rem .85rem 2.6rem;
+      background:rgba(255,255,255,.06);
+      border:1.5px solid rgba(255,255,255,.12);
+      border-radius:var(--rm);
+      color:#fff;
+      font-family:inherit; font-size:.95rem;
+      outline:none; transition:all .25s;
+    }
     .login-inp::placeholder { color:rgba(255,255,255,.3); }
-    .login-inp:focus { border-color:var(--tealL); box-shadow:0 0 0 3px rgba(6,182,212,.15); background:rgba(255,255,255,.1); }
-    .login-btn { width:100%; padding:.9rem; background:linear-gradient(135deg,var(--tealL),var(--teal)); color:#fff; font-family:inherit; font-weight:700; font-size:.95rem; border:none; border-radius:var(--rm); cursor:pointer; transition:all .25s; }
-    .login-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(6,182,212,.3); }
+    .login-inp:focus {
+      border-color:var(--tealL);
+      box-shadow:0 0 0 3px rgba(6,182,212,.15);
+      background:rgba(255,255,255,.1);
+    }
+    .login-btn {
+      width:100%; padding:.9rem;
+      background:linear-gradient(135deg,var(--tealL),var(--teal));
+      color:#fff; font-family:inherit; font-weight:700;
+      font-size:.95rem; border:none;
+      border-radius:var(--rm); cursor:pointer;
+      transition:all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-btn::before {
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+      opacity:0; transition:opacity .3s;
+    }
+    .login-btn:hover {
+      transform:translateY(-2px);
+      box-shadow:0 6px 24px rgba(6,182,212,.35);
+    }
+    .login-btn:hover::before { opacity:1; }
+    .login-btn:active { transform:translateY(0); }
+
     .login-err { color:#fca5a5; font-size:.82rem; margin-top:.8rem; display:none; }
     .login-err.show { display:block; animation:shake .35s; }
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+    /* ── Mobile adjustments for login ── */
+    @media (max-width:480px) {
+      .login-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+      }
+      .login-logo { width:68px; height:68px; }
+      .login-title { font-size:1.2rem; }
+      .login-sub { font-size:.78rem; margin-bottom:1.5rem; }
+    }
 
     /* ─── APP ─── */
     .app { opacity:0; transition:opacity .5s .2s; }
     .app.visible { opacity:1; }
 
     /* ─── HERO ─── */
-    .hero { background:var(--ink); padding:2rem 0 3rem; position:relative; overflow:hidden; }
-    .hero::before { content:''; position:absolute; top:-40%; right:-15%; width:500px; height:500px; background:radial-gradient(circle,rgba(6,182,212,.1),transparent 70%); border-radius:50%; }
-    .hero-inner { max-width:1100px; margin:0 auto; padding:0 1.5rem; position:relative; z-index:1; display:flex; align-items:center; gap:1.5rem; }
-    .hero-logo { width:80px; height:80px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 0 16px rgba(6,182,212,.25)); }
-    .hero h1 { font-family:'Crimson Pro',serif; font-size:1.9rem; font-weight:700; color:#fff; margin-bottom:.2rem; }
+    .hero {
+      background: linear-gradient(135deg, #0a0e1a 0%, #0d2137 40%, #0e3044 70%, #0a0e1a 100%);
+      padding: 2rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:''; position:absolute;
+      top:-40%; right:-15%;
+      width:500px; height:500px;
+      background:radial-gradient(circle,rgba(6,182,212,.12),transparent 70%);
+      border-radius:50%;
+    }
+    .hero::after {
+      content:''; position:absolute;
+      bottom:-30%; left:-10%;
+      width:400px; height:400px;
+      background:radial-gradient(circle,rgba(180,83,9,.08),transparent 70%);
+      border-radius:50%;
+    }
+    .hero-inner {
+      max-width:1100px; margin:0 auto;
+      padding:0 1.5rem; position:relative; z-index:1;
+      display:flex; align-items:center; gap:1.5rem;
+    }
+    .hero-logo {
+      width:80px; height:80px;
+      object-fit:contain; flex-shrink:0;
+      filter:drop-shadow(0 0 16px rgba(6,182,212,.25));
+    }
+    .hero h1 {
+      font-family:'Crimson Pro',serif;
+      font-size:1.9rem; font-weight:700; color:#fff;
+      margin-bottom:.2rem;
+    }
     .hero p { color:rgba(255,255,255,.5); font-size:.9rem; }
-    .hero-badge { display:inline-block; background:rgba(6,182,212,.15); border:1px solid rgba(6,182,212,.3); color:var(--tealL); padding:.2rem .75rem; border-radius:20px; font-size:.75rem; font-weight:600; margin-top:.5rem; }
+    .hero-badge {
+      display:inline-block;
+      background:rgba(6,182,212,.15);
+      border:1px solid rgba(6,182,212,.3);
+      color:var(--tealL);
+      padding:.2rem .75rem;
+      border-radius:20px;
+      font-size:.75rem; font-weight:600;
+      margin-top:.5rem;
+    }
 
     .wrap { max-width:1100px; margin:-1.5rem auto 0; padding:0 1.5rem 4rem; position:relative; z-index:5; }
-    .back-btn { display:inline-flex; align-items:center; gap:.4rem; padding:.5rem 1rem; background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.12); color:rgba(255,255,255,.5); font-family:inherit; font-size:.8rem; font-weight:600; border-radius:var(--rm); text-decoration:none; transition:all .2s; margin-bottom:1.2rem; backdrop-filter:blur(8px); }
+    .back-btn {
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.5rem 1rem;
+      background:rgba(255,255,255,.07);
+      border:1.5px solid rgba(255,255,255,.12);
+      color:rgba(255,255,255,.5);
+      font-family:inherit; font-size:.8rem; font-weight:600;
+      border-radius:var(--rm);
+      text-decoration:none; transition:all .2s;
+      margin-bottom:1.2rem;
+      backdrop-filter:blur(8px);
+    }
     .back-btn:hover { background:rgba(6,182,212,.12); border-color:rgba(6,182,212,.3); color:#fff; transform:translateX(-3px); }
 
     .card { background:var(--card); border-radius:var(--rl); border:1px solid var(--border); box-shadow:0 4px 24px rgba(14,116,144,.07); margin-bottom:1.2rem; }
@@ -134,7 +299,6 @@
     .btn-prev:hover { transform:scale(1.04); box-shadow:0 2px 10px rgba(6,182,212,.3); }
     .btn-dl { padding:.35rem .6rem; border-radius:var(--rs); background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fff; border:none; cursor:pointer; font-size:.7rem; font-weight:700; font-family:inherit; white-space:nowrap; transition:all .2s; }
     .btn-dl:hover { transform:scale(1.04); box-shadow:0 2px 10px rgba(124,58,237,.3); }
-    /* ── TOMBOL PRINT PER BARIS ── */
     .btn-print { padding:.35rem .6rem; border-radius:var(--rs); background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; cursor:pointer; font-size:.7rem; font-weight:700; font-family:inherit; white-space:nowrap; transition:all .2s; }
     .btn-print:hover { transform:scale(1.04); box-shadow:0 2px 10px rgba(16,185,129,.35); }
 
@@ -144,7 +308,6 @@
     .abtn-teal { background:linear-gradient(135deg,var(--tealL),var(--teal)); color:#fff; box-shadow:0 3px 14px rgba(6,182,212,.25); }
     .abtn-purple { background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:#fff; box-shadow:0 3px 14px rgba(139,92,246,.25); }
     .abtn-gold { background:linear-gradient(135deg,var(--goldL),var(--gold)); color:#fff; box-shadow:0 3px 14px rgba(217,119,6,.25); }
-    /* ── TOMBOL PRINT BATCH ── */
     .abtn-green { background:linear-gradient(135deg,#10b981,#059669); color:#fff; box-shadow:0 3px 14px rgba(16,185,129,.25); }
 
     .row-cb { width:16px; height:16px; accent-color:var(--teal); cursor:pointer; }
@@ -199,9 +362,28 @@
     .skl-doc table th { background:#f0f0f0; font-weight:700; text-align:center; }
     .skl-doc table td:first-child { text-align:center; width:36px; }
     .skl-doc table td:last-child  { text-align:center; width:95px; }
-    .skl-sign { text-align:center; margin-top:22px; margin-left:auto; margin-right:40px; width:220px; }
-    .skl-sign p { margin:1px 0; }
-    .skl-sign-name { font-weight:700; text-decoration:underline; margin-top:58px; display:block; }
+
+    /* ★ FIX: Tanda tangan — nama tidak terpotong ★ */
+    .skl-sign {
+      text-align: center;
+      margin-top: 22px;
+      margin-left: auto;
+      margin-right: 0;
+      width: auto;
+      min-width: 280px;
+      max-width: 340px;
+      float: right;
+      clear: both;
+    }
+    .skl-sign p { margin:1px 0; white-space: nowrap; }
+    .skl-sign-name {
+      font-weight:700;
+      text-decoration:underline;
+      margin-top:58px;
+      display:block;
+      white-space: nowrap;
+      font-size: 12.5px;
+    }
 
     .filter-bar { padding:.8rem 1.8rem; border-bottom:1px solid var(--border); display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
     .filter-inp { flex:1; min-width:160px; padding:.55rem .9rem; border:1.5px solid var(--border); border-radius:var(--rm); font-family:inherit; font-size:.85rem; outline:none; transition:all .2s; }
@@ -214,16 +396,25 @@
       .stats-row{grid-template-columns:1fr 1fr} th{font-size:.68rem;padding:.7rem}
       td{font-size:.8rem;padding:.65rem .7rem} .modal{width:98%;max-height:90vh}
       .skl-kop-logo{width:46px;height:52px} .skl-field .skl-flbl{min-width:160px}
+      .actions-bar { gap:.5rem; padding:1rem; }
+      .abtn { padding:.65rem 1.1rem; font-size:.8rem; }
     }
-    @media (max-width:480px) { .stats-row{grid-template-columns:1fr} .hero h1{font-size:1.2rem} }
+    @media (max-width:480px) {
+      .stats-row{grid-template-columns:1fr}
+      .hero h1{font-size:1.2rem}
+      .hero p { font-size:.8rem; }
+      .hero-inner { gap:.8rem; }
+      .hero-logo { width:50px; height:50px; }
+      .hero-badge { font-size:.68rem; }
+      .sel-wrap { padding:1.2rem 1rem; }
+      .table-head { padding:.9rem 1rem; }
+      .filter-bar { padding:.6rem 1rem; }
+      .select-all-row { padding:.6rem 1rem; }
+      .actions-bar { padding:.8rem .6rem; gap:.4rem; }
+      .abtn { padding:.6rem .9rem; font-size:.75rem; gap:.3rem; }
+      .row-actions { flex-wrap:wrap; gap:.25rem; }
+    }
     ::-webkit-scrollbar{width:6px;height:6px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--teal);border-radius:10px}
-
-    /* ════════════════════════════════════════
-       PRINT STYLES — dipakai oleh printSKL()
-       Jendela cetak terpisah, bukan halaman ini
-    ════════════════════════════════════════ */
-    /* (tidak diperlukan @media print di sini karena
-        kita cetak lewat window baru) */
   </style>
 </head>
 <body>
@@ -239,7 +430,6 @@
     </div>
     <div class="modal-body" id="modalBody"></div>
     <div class="modal-foot">
-      <!-- ★ TOMBOL PRINT DI MODAL ★ -->
       <button class="abtn abtn-green" onclick="printFromModal()">🖨️ Cetak SKL</button>
       <button class="abtn abtn-purple" onclick="downloadFromModal()">📥 Download .docx</button>
       <button class="abtn" style="background:var(--surf);color:var(--ink2);border:2px solid var(--border);" onclick="closeModal()">✖ Tutup</button>
@@ -345,7 +535,6 @@
         </div>
         <div class="actions-bar">
           <button class="abtn abtn-teal" onclick="generateSelected()">📦 Generate SKL Terpilih (.docx)</button>
-          <!-- ★ TOMBOL PRINT BATCH ★ -->
           <button class="abtn abtn-green" onclick="printSelected()">🖨️ Cetak SKL Terpilih</button>
           <button class="abtn abtn-purple" onclick="generateAll()">📥 Generate Semua SKL (.docx)</button>
           <button class="abtn abtn-gold" onclick="reloadData()">🔄 Refresh Data</button>
@@ -361,12 +550,6 @@
 <script>
 'use strict';
 
-/* ═══════════════════════════════════════════════════
-   CONFIG
-   ═══════════════════════════════════════════════════
-   Sumber 1: Sheet NILAI IJAZAH → nilai per mapel
-   Sumber 2: Sheet DATA NILAI   → Tempat/Tanggal Lahir
-   ═══════════════════════════════════════════════════ */
 var PASSWORD = 'SMKBisa';
 
 var IJAZAH_SHEET_ID   = '1IwPOMqIPk3wtx4WA5pxhTxqUjBJvsOPouq2OpJYRITY';
@@ -396,7 +579,6 @@ var SUBJECTS = [
 var BULAN = ['Januari','Februari','Maret','April','Mei','Juni',
              'Juli','Agustus','September','Oktober','November','Desember'];
 
-/* ═══ STATE ═══ */
 var allStudents = [];
 var filteredStudents = [];
 var ttlMap = {};
@@ -404,7 +586,6 @@ var logoBytes = null;
 var currentPreviewIndex = -1;
 var gvizCounter = 0;
 
-/* ═══ UTILS ═══ */
 function $id(id) { return document.getElementById(id); }
 function showToast(msg, type) {
   var el = $id('toast');
@@ -415,7 +596,6 @@ function showToast(msg, type) {
 function formatDate() { var d=new Date(); return d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear(); }
 function escHtml(s) { var d=document.createElement('div'); d.appendChild(document.createTextNode(String(s||''))); return d.innerHTML; }
 
-/* ═══ LOGIN ═══ */
 function doLogin() {
   if ($id('loginPw').value === PASSWORD) {
     $id('loginWrap').classList.add('hidden');
@@ -428,7 +608,6 @@ function doLogin() {
   }
 }
 
-/* ═══ LOAD LOGO ═══ */
 function loadLogo() {
   var img = new Image();
   img.crossOrigin = 'anonymous';
@@ -445,7 +624,6 @@ function loadLogo() {
   img.src = 'https://iili.io/qdPnChb.png';
 }
 
-/* ═══ GVIZ FETCH ═══ */
 function gvizFetch(sheetId, sheetName, range) {
   return new Promise(function(resolve, reject) {
     var cbName = '_gviz' + (++gvizCounter);
@@ -474,7 +652,6 @@ function gvizFetch(sheetId, sheetName, range) {
   });
 }
 
-/* ═══ LOAD DATA ═══ */
 function loadData() {
   $id('spMain').classList.add('show');
   $id('tableContent').style.display = 'none';
@@ -540,7 +717,6 @@ function loadData() {
 
 function reloadData() { allStudents=[]; filteredStudents=[]; ttlMap={}; loadData(); }
 
-/* ═══ FILTER & RENDER ═══ */
 function applyFilter() {
   var kelas  = $id('kelasFilter').value;
   var search = ($id('searchInp')?$id('searchInp').value:'').toLowerCase().trim();
@@ -618,14 +794,13 @@ function renderTable() {
   $id('cbAll').checked = false;
 }
 
-/* ═══ CHECKBOX ═══ */
 function toggleAll(el) {
   var cbs = document.querySelectorAll('.item-cb');
   for (var i=0;i<cbs.length;i++) cbs[i].checked = el.checked;
 }
 
 /* ═══════════════════════════════════════════════════
-   BUILD SKL HTML (dipakai untuk preview & print)
+   BUILD SKL HTML — FIXED: nama kepala sekolah satu baris
    ═══════════════════════════════════════════════════ */
 function buildSklHtml(s) {
   var tgl = formatDate();
@@ -669,18 +844,22 @@ function buildSklHtml(s) {
 
   h += '<p style="text-align:justify;margin:10px 0;font-size:12px">Surat Keterangan ini bersifat sementara dan berlaku sampai diterbitkannya Ijazah untuk siswa yang bersangkutan.</p>';
   h += '<p style="text-align:justify;margin-bottom:14px;font-size:12px">Demikian Surat Keterangan ini diberikan agar dapat digunakan sebagaimana mestinya.</p>';
-  h += '<div class="skl-sign">';
-  h += '<p>Maluku Tengah, '+tgl+'</p>';
-  h += '<p>Kepala Sekolah,</p>';
+
+  /* ★ FIX: Tanda tangan — container lebih lebar, nama satu baris ★ */
+  h += '<div style="display:flex;justify-content:flex-end;margin-top:22px;">';
+  h += '<div style="text-align:center;min-width:300px;">';
+  h += '<p style="margin:1px 0;font-size:12px;">Maluku Tengah, '+tgl+'</p>';
+  h += '<p style="margin:1px 0;font-size:12px;">Kepala Sekolah,</p>';
   h += '<br><br><br>';
-  h += '<p class="skl-sign-name">SIANI LA JAMALUDIN, S.Pd.,M.Pd</p>';
-  h += '<p>NIP 19760515200801 1 023</p>';
+  h += '<p style="font-weight:700;text-decoration:underline;white-space:nowrap;font-size:12.5px;">SIANI LA JAMALUDIN, S.Pd.,M.Pd</p>';
+  h += '<p style="font-size:11px;">NIP 19760515200801 1 023</p>';
   h += '</div></div>';
+
+  h += '<div style="clear:both;"></div></div>';
 
   return h;
 }
 
-/* ═══ PREVIEW MODAL ═══ */
 function previewSKL(idx) {
   var s = filteredStudents[idx];
   if (!s) return showToast('Data tidak ditemukan','err');
@@ -702,12 +881,9 @@ function closeModal() {
 function downloadFromModal() { if(currentPreviewIndex>=0) downloadSKL(currentPreviewIndex); }
 
 /* ═══════════════════════════════════════════════════
-   ★★★ FITUR PRINT ★★★
-   Membuka jendela baru yang berisi dokumen SKL
-   dengan CSS khusus cetak, lalu memanggil print().
+   ★★★ FITUR PRINT — FIXED: nama satu baris ★★★
    ═══════════════════════════════════════════════════ */
 
-/* CSS untuk jendela cetak — tampilan mirip dokumen resmi */
 var PRINT_CSS = [
   '* { margin:0; padding:0; box-sizing:border-box; }',
   '@page {',
@@ -721,44 +897,32 @@ var PRINT_CSS = [
   '  color: #000;',
   '  background: #fff;',
   '}',
-  /* KOP */
   '.skl-kop { display:flex; align-items:center; gap:12px; margin-bottom:4px; }',
   '.skl-kop-logo { width:65px; height:73px; object-fit:contain; }',
   '.skl-kop-text { flex:1; text-align:center; }',
   '.skl-kop-text h4 { font-size:14pt; font-weight:700; margin:2px 0; }',
   '.skl-kop-text p { font-size:10pt; margin:1px 0; }',
   '.skl-divider { border:none; border-top:3px double #000; margin:8px 0 14px; }',
-  /* Judul */
   '.skl-title { text-align:center; font-weight:700; text-decoration:underline; font-size:13pt; margin:14px 0 3px; }',
   '.skl-nomor { text-align:center; font-size:11pt; margin-bottom:14px; }',
-  /* Field identitas */
   '.skl-field { display:flex; margin:3px 0 3px 20px; }',
   '.skl-flbl  { min-width:205px; font-size:11pt; }',
   '.skl-fsep  { min-width:14px;  font-size:11pt; }',
   '.skl-fval  { flex:1;          font-size:11pt; }',
-  /* LULUS */
   '.skl-lulus { text-align:center; font-size:16pt; font-weight:700; letter-spacing:4px; margin:10px 0; }',
-  /* Tabel */
   'table { width:100%; border-collapse:collapse; margin:10px 0; font-size:11pt; }',
   'th, td { border:1px solid #000; padding:3px 7px; }',
   'th { background:#f0f0f0; font-weight:700; text-align:center; }',
   'td:first-child { text-align:center; width:36px; }',
   'td:last-child  { text-align:center; width:95px; }',
-  /* Tanda tangan */
-  '.skl-sign { text-align:center; margin-top:20px; margin-left:auto; margin-right:40px; width:220px; }',
-  '.skl-sign p { margin:1px 0; font-size:11pt; }',
-  '.skl-sign-name { font-weight:700; text-decoration:underline; margin-top:58px; display:block; }',
-  /* Pemisah antar SKL saat batch cetak */
+  /* ★ FIX: Tanda tangan lebih lebar agar nama tidak terpotong ★ */
+  '.skl-sign { text-align:center; margin-top:20px; margin-left:auto; margin-right:20px; width:auto; min-width:300px; }',
+  '.skl-sign p { margin:1px 0; font-size:11pt; white-space:nowrap; }',
+  '.skl-sign-name { font-weight:700; text-decoration:underline; margin-top:58px; display:block; white-space:nowrap; }',
   '.page-break { page-break-after: always; }',
-  /* Sembunyikan tombol jika ada */
   '.no-print { display:none !important; }',
 ].join('\n');
 
-/**
- * Bangun konten HTML lengkap untuk satu/banyak SKL
- * @param {Array} students - array objek siswa
- * @returns {string} HTML string
- */
 function buildPrintHtml(students) {
   var body = '';
   for (var i = 0; i < students.length; i++) {
@@ -774,26 +938,17 @@ function buildPrintHtml(students) {
     '</head><body>' + body + '</body></html>';
 }
 
-/**
- * Buka jendela cetak untuk satu siswa (dari tabel atau modal)
- */
 function printSKL(idx) {
   var stu = filteredStudents[idx];
   if (!stu) return showToast('Data tidak ditemukan', 'err');
   openPrintWindow([stu], 'SKL_' + stu.nama);
 }
 
-/**
- * Cetak dari tombol di dalam modal preview
- */
 function printFromModal() {
   if (currentPreviewIndex < 0) return;
   printSKL(currentPreviewIndex);
 }
 
-/**
- * Cetak SKL siswa yang dicentang
- */
 function printSelected() {
   var cbs = document.querySelectorAll('.item-cb:checked');
   var list = [];
@@ -805,11 +960,6 @@ function printSelected() {
   openPrintWindow(list, 'SKL_Batch_' + list.length + '_Siswa');
 }
 
-/**
- * Inti: buka popup baru → tulis HTML → tunggu gambar → print()
- * @param {Array}  students   - daftar siswa
- * @param {string} title      - judul jendela
- */
 function openPrintWindow(students, title) {
   var pw = window.open('', title || 'Cetak SKL',
     'width=794,height=1123,scrollbars=yes,resizable=yes');
@@ -824,7 +974,6 @@ function openPrintWindow(students, title) {
   pw.document.write(html);
   pw.document.close();
 
-  /* Tunggu semua gambar (logo) selesai dimuat sebelum print */
   pw.onload = function () {
     var imgs = pw.document.querySelectorAll('img');
     var total = imgs.length;
@@ -843,7 +992,7 @@ function openPrintWindow(students, title) {
         checkDone();
       } else {
         imgs[i].onload  = checkDone;
-        imgs[i].onerror = checkDone; /* tetap lanjut walau error */
+        imgs[i].onerror = checkDone;
       }
     }
   };
@@ -851,7 +1000,6 @@ function openPrintWindow(students, title) {
   showToast('🖨️ Membuka dialog cetak untuk ' + students.length + ' SKL...', 'ok');
 }
 
-/* ═══ GENERATE SELECTED / ALL ═══ */
 function generateSelected() {
   var cbs = document.querySelectorAll('.item-cb:checked'), indices=[];
   for (var i=0;i<cbs.length;i++) indices.push(parseInt(cbs[i].getAttribute('data-idx')));
@@ -1035,7 +1183,6 @@ function buildDocx(stu) {
   ch.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:40,after:0},indent:{left:3800},
     children:[new D.TextRun({text:'Kepala Sekolah,',size:20,font:'Times New Roman'})]}));
 
-  /* 3 baris ruang tanda tangan */
   for (var s2=0; s2<3; s2++)
     ch.push(new D.Paragraph({spacing:{before:0,after:260},children:[]}));
 
@@ -1052,7 +1199,6 @@ function buildDocx(stu) {
   }));
 }
 
-/* ═══ EVENTS ═══ */
 document.addEventListener('click', function(e){ if(e.target.id==='modalOverlay') closeModal(); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&$id('modalOverlay').classList.contains('show')) closeModal(); });
 window.addEventListener('DOMContentLoaded', function(){ loadLogo(); });
