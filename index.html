@@ -42,7 +42,6 @@
     }
     .login-wrap.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    /* ── Animated gradient background ── */
     .login-bg {
       position: absolute; inset: 0;
       background:
@@ -56,7 +55,6 @@
       100% { opacity:1;  filter:hue-rotate(15deg); }
     }
 
-    /* Floating particles */
     .login-bg::before,
     .login-bg::after {
       content:'';
@@ -177,7 +175,6 @@
     .login-err.show { display:block; animation:shake .35s; }
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
-    /* ── Mobile adjustments for login ── */
     @media (max-width:480px) {
       .login-card {
         padding: 2rem 1.5rem;
@@ -261,7 +258,6 @@
     .sel-input { width:100%; padding:.85rem 1rem; border:2px solid var(--border); border-radius:var(--rm); font-family:inherit; font-size:.95rem; font-weight:500; color:var(--ink); background:var(--surf); appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230e7490' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .9rem center; cursor:pointer; outline:none; transition:all .2s; }
     .sel-input:focus { border-color:var(--teal); box-shadow:0 0 0 3px var(--tealGlow); }
 
-    /* ─── FILTER ROW ─── */
     .filter-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
     @media(max-width:600px) { .filter-row { grid-template-columns:1fr; } }
 
@@ -277,9 +273,22 @@
 
     .tscroll { overflow-x:auto; }
     table { width:100%; border-collapse:collapse; }
-    thead { background:var(--ink); }
-    th { padding:.85rem 1rem; color:rgba(255,255,255,.8); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.7px; text-align:left; white-space:nowrap; }
+
+    /* ★ FIX 1: Header tabel — warna font lebih terang & kontras, background gradient ★ */
+    thead { background: linear-gradient(135deg, #0c4a6e, #0e7490); }
+    th {
+      padding:.85rem 1rem;
+      color: #ffffff;
+      font-size:.75rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.7px;
+      text-align:left;
+      white-space:nowrap;
+      text-shadow: 0 1px 2px rgba(0,0,0,.3);
+    }
     th:last-child { text-align:center; }
+
     tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
     tbody tr:hover { background:#f0f9ff; }
     tbody tr:last-child { border-bottom:none; }
@@ -345,7 +354,16 @@
 
     .skl-doc { font-family:'Times New Roman',Times,serif; font-size:12.5px; line-height:1.55; color:#000; max-width:580px; margin:0 auto; }
     .skl-kop { display:flex; align-items:center; gap:12px; margin-bottom:4px; }
-    .skl-kop-logo { width:60px; height:68px; object-fit:contain; flex-shrink:0; }
+
+    /* ★ FIX 3: Logo Pemda — ukuran lebih besar & tidak terpotong ★ */
+    .skl-kop-logo {
+      width: 75px;
+      height: auto;
+      min-height: 80px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
     .skl-kop-text { flex:1; text-align:center; }
     .skl-kop-text h4 { font-size:15px; font-weight:700; margin:1px 0; }
     .skl-kop-text p { font-size:10.5px; margin:1px 0; }
@@ -363,7 +381,6 @@
     .skl-doc table td:first-child { text-align:center; width:36px; }
     .skl-doc table td:last-child  { text-align:center; width:95px; }
 
-    /* ★ FIX: Tanda tangan — nama tidak terpotong ★ */
     .skl-sign {
       text-align: center;
       margin-top: 22px;
@@ -376,9 +393,11 @@
       clear: both;
     }
     .skl-sign p { margin:1px 0; white-space: nowrap; }
+
+    /* ★ FIX 2: Nama kepala sekolah — tanpa underline ★ */
     .skl-sign-name {
       font-weight:700;
-      text-decoration:underline;
+      text-decoration: none;
       margin-top:58px;
       display:block;
       white-space: nowrap;
@@ -395,7 +414,7 @@
       .hero h1{font-size:1.45rem} .hero-inner{gap:1rem} .hero-logo{width:60px;height:60px}
       .stats-row{grid-template-columns:1fr 1fr} th{font-size:.68rem;padding:.7rem}
       td{font-size:.8rem;padding:.65rem .7rem} .modal{width:98%;max-height:90vh}
-      .skl-kop-logo{width:46px;height:52px} .skl-field .skl-flbl{min-width:160px}
+      .skl-kop-logo{width:55px;min-height:60px} .skl-field .skl-flbl{min-width:160px}
       .actions-bar { gap:.5rem; padding:1rem; }
       .abtn { padding:.65rem 1.1rem; font-size:.8rem; }
     }
@@ -469,7 +488,6 @@
   <div class="wrap">
     <a href="https://alexbahy-tech.github.io/smartkurikulumsmkn1mt/" class="back-btn">← Kembali ke Dashboard</a>
 
-    <!-- FILTER: KELAS + PENCARIAN -->
     <div class="card">
       <div class="sel-wrap">
         <div class="sel-label">Filter Kelas & Pencarian Siswa</div>
@@ -493,7 +511,6 @@
       </div>
     </div>
 
-    <!-- STATS -->
     <div class="stats-row" id="statsRow" style="display:none;">
       <div class="stat-card"><div class="stat-label">Total Siswa</div><div class="stat-val" id="statTotal">0</div><div class="stat-sub" id="statKelas">Semua kelas</div></div>
       <div class="stat-card"><div class="stat-label">Nilai Lengkap</div><div class="stat-val" id="statLengkap" style="color:var(--ok)">0</div><div class="stat-sub">15 mata pelajaran</div></div>
@@ -501,7 +518,6 @@
       <div class="stat-card"><div class="stat-label">Belum Ada Nilai</div><div class="stat-val" id="statKosong" style="color:var(--err)">0</div><div class="stat-sub">0 nilai terisi</div></div>
     </div>
 
-    <!-- TABLE -->
     <div class="card" id="tableCard">
       <div class="spinner-wrap show" id="spMain"><div class="spinner"></div></div>
       <div id="tableContent" style="display:none;">
@@ -800,7 +816,7 @@ function toggleAll(el) {
 }
 
 /* ═══════════════════════════════════════════════════
-   BUILD SKL HTML — FIXED: nama kepala sekolah satu baris
+   BUILD SKL HTML — FIXED: logo lebih besar, underline dihapus
    ═══════════════════════════════════════════════════ */
 function buildSklHtml(s) {
   var tgl = formatDate();
@@ -814,7 +830,8 @@ function buildSklHtml(s) {
   var avg = cnt>0?(tot/cnt).toFixed(2):'0.00';
 
   var h = '<div class="skl-doc">';
-  h += '<div class="skl-kop"><img src="https://iili.io/qdPnChb.png" alt="Logo" class="skl-kop-logo">';
+  /* ★ FIX 3: Logo — ukuran lebih besar agar tampil penuh ★ */
+  h += '<div class="skl-kop"><img src="https://iili.io/qdPnChb.png" alt="Logo" class="skl-kop-logo" style="width:75px;height:auto;min-height:80px;object-fit:contain;">';
   h += '<div class="skl-kop-text"><p>PEMERINTAH PROVINSI MALUKU</p><p>DINAS PENDIDIKAN DAN KEBUDAYAAN</p>';
   h += '<h4>SMK NEGERI 1 MALUKU TENGAH</h4>';
   h += '<p style="font-size:10px">Jl. Sultan Hasanuddin, ☎ (0914) 21354 — Kode Pos 97515</p>';
@@ -845,13 +862,13 @@ function buildSklHtml(s) {
   h += '<p style="text-align:justify;margin:10px 0;font-size:12px">Surat Keterangan ini bersifat sementara dan berlaku sampai diterbitkannya Ijazah untuk siswa yang bersangkutan.</p>';
   h += '<p style="text-align:justify;margin-bottom:14px;font-size:12px">Demikian Surat Keterangan ini diberikan agar dapat digunakan sebagaimana mestinya.</p>';
 
-  /* ★ FIX: Tanda tangan — container lebih lebar, nama satu baris ★ */
+  /* ★ FIX 2: Tanda tangan — underline dihapus dari nama kepala sekolah ★ */
   h += '<div style="display:flex;justify-content:flex-end;margin-top:22px;">';
   h += '<div style="text-align:center;min-width:300px;">';
   h += '<p style="margin:1px 0;font-size:12px;">Maluku Tengah, '+tgl+'</p>';
   h += '<p style="margin:1px 0;font-size:12px;">Kepala Sekolah,</p>';
   h += '<br><br><br>';
-  h += '<p style="font-weight:700;text-decoration:underline;white-space:nowrap;font-size:12.5px;">SIANI LA JAMALUDIN, S.Pd.,M.Pd</p>';
+  h += '<p style="font-weight:700;white-space:nowrap;font-size:12.5px;">SIANI LA JAMALUDIN, S.Pd.,M.Pd</p>';
   h += '<p style="font-size:11px;">NIP 19760515200801 1 023</p>';
   h += '</div></div>';
 
@@ -881,7 +898,7 @@ function closeModal() {
 function downloadFromModal() { if(currentPreviewIndex>=0) downloadSKL(currentPreviewIndex); }
 
 /* ═══════════════════════════════════════════════════
-   ★★★ FITUR PRINT — FIXED: nama satu baris ★★★
+   ★★★ FITUR PRINT — FIXED: logo besar, underline dihapus ★★★
    ═══════════════════════════════════════════════════ */
 
 var PRINT_CSS = [
@@ -898,7 +915,8 @@ var PRINT_CSS = [
   '  background: #fff;',
   '}',
   '.skl-kop { display:flex; align-items:center; gap:12px; margin-bottom:4px; }',
-  '.skl-kop-logo { width:65px; height:73px; object-fit:contain; }',
+  /* ★ FIX 3: Logo print — ukuran lebih besar, height auto ★ */
+  '.skl-kop-logo { width:75px; height:auto; min-height:80px; object-fit:contain; }',
   '.skl-kop-text { flex:1; text-align:center; }',
   '.skl-kop-text h4 { font-size:14pt; font-weight:700; margin:2px 0; }',
   '.skl-kop-text p { font-size:10pt; margin:1px 0; }',
@@ -915,10 +933,10 @@ var PRINT_CSS = [
   'th { background:#f0f0f0; font-weight:700; text-align:center; }',
   'td:first-child { text-align:center; width:36px; }',
   'td:last-child  { text-align:center; width:95px; }',
-  /* ★ FIX: Tanda tangan lebih lebar agar nama tidak terpotong ★ */
+  /* ★ FIX 2: Tanda tangan print — underline dihapus ★ */
   '.skl-sign { text-align:center; margin-top:20px; margin-left:auto; margin-right:20px; width:auto; min-width:300px; }',
   '.skl-sign p { margin:1px 0; font-size:11pt; white-space:nowrap; }',
-  '.skl-sign-name { font-weight:700; text-decoration:underline; margin-top:58px; display:block; white-space:nowrap; }',
+  '.skl-sign-name { font-weight:700; text-decoration:none; margin-top:58px; display:block; white-space:nowrap; }',
   '.page-break { page-break-after: always; }',
   '.no-print { display:none !important; }',
 ].join('\n');
@@ -1053,7 +1071,7 @@ function downloadSKL(idx) {
 }
 
 /* ═══════════════════════════════════════════════════
-   BUILD DOCX
+   BUILD DOCX — FIXED: logo lebih besar, underline dihapus
    ═══════════════════════════════════════════════════ */
 function buildDocx(stu) {
   var D = docx;
@@ -1137,9 +1155,10 @@ function buildDocx(stu) {
     new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:0,after:0,line:240},children:[new D.TextRun({text:'e-mail: smkn1malukutengah@gmail.com',size:18,font:'Times New Roman'})]})
   ];
 
+  /* ★ FIX 3: Logo DOCX — ukuran lebih besar (75x85) agar tampil penuh ★ */
   var logoCell = logoBytes
     ? new D.TableCell({borders:noBds,width:{size:1400,type:D.WidthType.DXA},verticalAlign:D.VerticalAlign.CENTER,margins:{top:0,bottom:0,left:0,right:80},
-        children:[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.ImageRun({type:'png',data:logoBytes,transformation:{width:60,height:68},altText:{title:'Logo',description:'Logo',name:'logo'}})]})]})
+        children:[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.ImageRun({type:'png',data:logoBytes,transformation:{width:75,height:85},altText:{title:'Logo',description:'Logo',name:'logo'}})]})]})
     : new D.TableCell({borders:noBds,width:{size:1400,type:D.WidthType.DXA},children:[new D.Paragraph({children:[]})]});
 
   var textCell = new D.TableCell({borders:noBds,width:{size:7235,type:D.WidthType.DXA},verticalAlign:D.VerticalAlign.CENTER,children:kopTexts});
@@ -1186,8 +1205,9 @@ function buildDocx(stu) {
   for (var s2=0; s2<3; s2++)
     ch.push(new D.Paragraph({spacing:{before:0,after:260},children:[]}));
 
+  /* ★ FIX 2: DOCX — underline dihapus dari nama kepala sekolah ★ */
   ch.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:0,after:0},indent:{left:3800},
-    children:[new D.TextRun({text:'SIANI LA JAMALUDIN, S.Pd.,M.Pd',size:20,font:'Times New Roman',bold:true,underline:{type:D.UnderlineType.SINGLE}})]}));
+    children:[new D.TextRun({text:'SIANI LA JAMALUDIN, S.Pd.,M.Pd',size:20,font:'Times New Roman',bold:true})]}));
   ch.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:0},indent:{left:3800},
     children:[new D.TextRun({text:'NIP 19760515200801 1 023',size:20,font:'Times New Roman'})]}));
 
@@ -1205,3 +1225,5 @@ window.addEventListener('DOMContentLoaded', function(){ loadLogo(); });
 </script>
 </body>
 </html>
+
+
